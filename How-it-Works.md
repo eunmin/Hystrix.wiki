@@ -10,7 +10,7 @@
 <a name='Flow'/>
 ## Flow Chart
 
-The following diagram shows what happens when you make a request to a service dependency by means of Hystrix:
+다음 다이어그램은 Hystrix로 서비스 종속적 요청을 보낼때 어떤 일이 일어나는지 보여준다:
 
 <a href="images/hystrix-command-flow-chart.png">[[images/hystrix-command-flow-chart-640.png]]
 _(Click for larger view)_ </a>
