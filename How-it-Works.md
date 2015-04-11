@@ -15,7 +15,7 @@
 <a href="images/hystrix-command-flow-chart.png">[[images/hystrix-command-flow-chart-640.png]]
 _(Click for larger view)_ </a>
 
-The following sections will explain this flow in greater detail:
+위의 흐름을 아래 섹션에서 자세히 설명한다.
 
 1. <a href="#flow1">Construct a `HystrixCommand` or `HystrixObservableCommand` Object</a>
 1. <a href="#flow2">Execute the Command</a>
