@@ -1,15 +1,17 @@
 [[images/hystrix-logo-tagline-640.png]]
 
-1. <a href="#what">What Is Hystrix?</a>
+1. <a href="#what">Hystrix란?</a>
 1. <a href="#purpose">What Is Hystrix For?</a>
 1. <a href="#problem">What Problem Does Hystrix Solve?</a>
 1. <a href="#principles">What Design Principles Underlie Hystrix?</a>
 1. <a href="#how">How Does Hystrix Accomplish Its Goals?</a>
 
 <a name="what" />
-## What Is Hystrix?
+## Hystrix란?
 
-In a distributed environment, inevitably some of the many service dependencies will fail.  Hystrix is a library that helps you control the interactions between these distributed services by adding latency tolerance and fault tolerance logic.  Hystrix does this by isolating points of access between the services, stopping cascading failures across them, and providing fallback options, all of which improve your system&#8217;s overall resiliency.
+분산 시스템 환경은 의존하고 있는 여러 서비스들이 많은데 이 서비스들에서 생기는 오류는 피할 수 없다.
+Hystrix는 Latency tolerance와 Fault tolerance를 기능을 제공하는 라이브러리로 여러 서비스 간에 통신을 제어하는데 도움이 된다.
+Hystrix는 서비스간에 연결 부분을 격리해 한 쪽 서비스에서 다른 쪽 서비스로의 장애 전파를 막아준다. 또 오류가 발생했을 때 처리할 수 있는 방법들을 제공한다. 이런 기능들을 제공하기 때문에 Hystrix를 사용하면 더 탄력있는 시스템을 만들 수 있다.
 
 #### History of Hystrix
 
