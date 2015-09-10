@@ -335,6 +335,20 @@ To explicitly define the name pass it in via the `HystrixCommand` or `HystrixObs
     }
 ```
 
+To save a Setter allocation per command allocation, you may also cache the Setter like so:
+
+```java
+    private static final Setter cachedSetter = 
+        Setter.withGroupKey(HystrixCommandGroupKey.Factory.asKey("ExampleGroup"))
+            .andCommandKey(HystrixCommandKey.Factory.asKey("HelloWorld"));    
+
+    public CommandHelloWorld(String name) {
+        super(cachedSetter);
+        this.name = name;
+    }
+
+```
+
 [`HystrixCommandKey`](http://netflix.github.io/Hystrix/javadoc/index.html?com/netflix/hystrix/HystrixCommandKey.html) is an interface and can be implemented as an enum or regular class, but it also has the helper [`Factory`](http://netflix.github.io/Hystrix/javadoc/index.html?com/netflix/hystrix/HystrixCommandKey.Factory.html) class to construct and intern instances such as:
 
 ```java
@@ -482,7 +496,13 @@ Request collapsing enables multiple requests to be batched into a single `Hystri
 
 A collapser can use the batch size and the elapsed time since the creation of the batch as triggers for executing a batch.
 
-Following is a simple example of how to implement a [`HystrixCollapser`](http://netflix.github.io/Hystrix/javadoc/index.html?com/netflix/hystrix/HystrixCollapser.html):
+There are 2 styles of request-collapsing supported by Hystrix: request-scoped and globally-scoped.  This is configured at collapser construction, and defaulted to request-scoped.  
+
+A request-scoped collapser collects a batch per `HystrixRequestContext`, while a globally-scoped collapser collects a batch across multiple `HystrixRequestContext`s.  As a result, if your downstream dependencies cannot handle multiple `HystrixRequestContext`s in a single command invocation, request-scoped collapsing is the proper choice.  
+
+At Netflix, we exclusively use request-scoped collapsers because all current systems have been built on the assumption that a single `HystrixRequestContext` will be used in each command.  Since the batches are per-request only, collapsing is effective when commands occur in parallel with different arguments in the same request.
+
+Following is a simple example of how to implement a request-scoped [`HystrixCollapser`](http://netflix.github.io/Hystrix/javadoc/index.html?com/netflix/hystrix/HystrixCollapser.html):
 
 ```java
 public class CommandCollapserGetValueForKey extends HystrixCollapser<List<String>, String, Integer> {
@@ -1238,7 +1258,7 @@ The unit test that confirms the behavior is:
 <a name='MigratingLibrary'/>
 ## Migrating a Library to Hystrix
 
-When you are migrating an existing client library to use Hystrix, you should replace each of the &ldquo;service methods&rdquo with a `HystrixCommand`.
+When you are migrating an existing client library to use Hystrix, you should replace each of the &ldquo;service methods&rdquo; with a `HystrixCommand`.
 
 The service methods should then forward calls to the `HystrixCommand` and not have any additional business logic in them.
 

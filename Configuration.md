@@ -61,7 +61,9 @@ You can change a global default value by using properties.
 
 The global default property name is shown as &ldquo;**Default Property**&rdquo; in the tables below.
 
-Example:
+__3. Instance default from code__
+
+You can define an instance-specific default. Example:
 
 ```java
 HystrixCommandProperties.Setter()
@@ -337,6 +339,8 @@ The following properties are related to capturing metrics from `HystrixCommand` 
 
 This property sets the duration of the statistical rolling window, in milliseconds. This is how long Hystrix keeps metrics for the circuit breaker to use and for publishing.
 
+As of 1.4.12, this property affects the initial metrics creation only, and adjustments made to this property after startup will not take effect.  This avoids metrics data loss, and allows optimizations to metrics gathering.
+
 The window is divided into buckets and &ldquo;rolls&rdquo; by these increments.
 
 For example, if this property is set to 10 seconds (`10000`) with ten 1-second buckets, the following diagram represents how it rolls new buckets on and old ones off:
@@ -360,6 +364,8 @@ This property sets the number of buckets the rolling statistical window is divid
 
 In other words, 10000/10 is okay, so is 10000/20 but 10000/7 is not.
 
+As of 1.4.12, this property affects the initial metrics creation only, and adjustments made to this property after startup will not take effect.  This avoids metrics data loss, and allows optimizations to metrics gathering.
+
 <table><tbody>
  <tr><th>Default Value</th><td><tt>10</tt></th></tr>
  <tr><th>Possible Values</th><td>Any value that <tt>metrics.rollingStats.timeInMilliseconds</tt> can be evenly divided by. The result however should be buckets measuring hundreds or thousands of milliseconds. Performance at high volume has not been tested with buckets &lt;100ms.</th></tr>
@@ -372,7 +378,7 @@ In other words, 10000/10 is okay, so is 10000/20 but 10000/7 is not.
 <a name="metrics.rollingPercentile.enabled" />
 #### metrics.rollingPercentile.enabled
 
-This property indicates whether execution latencies should be tracked and calculated as percentiles.
+This property indicates whether execution latencies should be tracked and calculated as percentiles.  If they are disabled, all summary statistics (mean, percentiles) are returned as -1.
 
 <table><tbody>
  <tr><th>Default Value</th><td><tt>true</tt></th></tr>
@@ -388,6 +394,8 @@ This property indicates whether execution latencies should be tracked and calcul
 This property sets the duration of the rolling window in which execution times are kept to allow for percentile calculations, in milliseconds.
 
 The window is divided into buckets and &ldquo;rolls&rdquo; by those increments. 
+
+As of 1.4.12, this property affects the initial metrics creation only, and adjustments made to this property after startup will not take effect.  This avoids metrics data loss, and allows optimizations to metrics gathering.
 
 <table><tbody>
  <tr><th>Default Value</th><td><tt>60000</tt></td></tr>
@@ -406,6 +414,8 @@ Note: The following must be true &mdash; &ldquo;`metrics.rollingPercentile.timeI
 
 In other words, 60000/6 is okay, so is 60000/60 but 10000/7 is not.
 
+As of 1.4.12, this property affects the initial metrics creation only, and adjustments made to this property after startup will not take effect.  This avoids metrics data loss, and allows optimizations to metrics gathering.
+
 <table><tbody>
  <tr><th>Default Value</th><td><tt>6</tt></td></tr>
  <tr><th>Possible Values</th><td>Any value that <tt>metrics.rollingPercentile.timeInMilliseconds</tt> can be evenly divided by. The result however should be buckets measuring thousands of milliseconds. Performance at high volume has not been tested with buckets &lt;1000ms.</tt></td></tr>
@@ -423,6 +433,8 @@ This property sets the maximum number of execution times that are kept per bucke
 For example, if bucket size is set to 100 and represents a bucket window of 10 seconds, but 500 executions occur during this time, only the last 100 executions will be kept in that 10 second bucket.
 
 If you increase this size, this also increases the amount of memory needed to store values and increases the time needed for sorting the lists to do percentile calculations.
+
+As of 1.4.12, this property affects the initial metrics creation only, and adjustments made to this property after startup will not take effect.  This avoids metrics data loss, and allows optimizations to metrics gathering.
 
 <table><tbody>
  <tr><th>Default Value</th><td><tt>100</tt></td></tr>

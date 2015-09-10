@@ -53,8 +53,8 @@ There are four ways you can execute the command, by using one of the following f
 ```java
 K             value   = command.execute();
 Future<K>     fValue  = command.queue();
-Observable<K> ohValue = command.observe();
-Observable<K> ocValue = command.toObservable();
+Observable<K> ohValue = command.observe();         //hot observable
+Observable<K> ocValue = command.toObservable();    //cold observable
 ```
 
 The synchronous call `execute()` invokes `queue().get()`. `queue()` in turn invokes `toObservable().toBlocking().toFuture()`. Which is to say that ultimately every `HystrixCommand` is backed by an [`Observable`](http://reactivex.io/documentation/observable.html) implementation, even those commands that are intended to return single, simple values.
@@ -260,6 +260,8 @@ The ideal type of collapsing is done at the global application level, so that re
 
 For example, if you configure a `HystrixCommand` to support batching for any user on requests to a dependency that retrieves movie ratings, then when any user thread in the same JVM makes such a request, Hystrix will add its request along with any others into the same collapsed network call.
 
+Note that the collapser will pass a single HystrixRequestContext object to the collapsed network call, so downstream systems must need to handle this case for this to be an effective option.
+
 #### User Request Context (Single Tomcat Thread)
 
 If you configure a `HystrixCommand` to only handle batch requests for _a single user_, then Hystrix can collapse requests from within a single Tomcat thread (request).
@@ -317,6 +319,10 @@ For example, multiple paths through code that all need to get a user&#8217;s `Ac
 
 ```java
 Account account = new UserGetAccount(accountId).execute();
+
+//or
+
+Observable<Account> accountObservable = new UserGetAccount(accountId).observe();
 ``` 
 
 The Hystrix `RequestCache` will execute the underlying `run()` method once and only once, and both threads executing the `HystrixCommand` will receive the same data despite having instantiated different instances.
