@@ -7,6 +7,7 @@
 1. <a href="#how">How Does Hystrix Accomplish Its Goals?</a>
 
 <a name="what" />
+
 ## Hystrix란?
 
 분산 시스템 환경은 의존하고 있는 여러 서비스들이 많은데 이 서비스들에서 생기는 오류는 피할 수 없다.
